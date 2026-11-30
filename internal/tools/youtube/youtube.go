@@ -552,6 +552,11 @@ func (o *YouTube) GrabDuration(videoId string) (ret int, err error) {
 		return
 	}
 
+	if len(videoResponse.Items) == 0 {
+		err = fmt.Errorf("%s", fmt.Sprintf(i18n.T("youtube_no_video_found_with_id"), videoId))
+		return
+	}
+
 	durationStr := videoResponse.Items[0].ContentDetails.Duration
 
 	matches := durationRegex.FindStringSubmatch(durationStr)
